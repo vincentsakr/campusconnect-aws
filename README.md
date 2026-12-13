@@ -1,3 +1,5 @@
+> **Taking over this project? Read [HANDOFF.md](HANDOFF.md) first.**
+
 # CampusConnect – AWS Cloud Group Project (Group 1)
 
 2-tier cloud web app, built to the *AWS Cloud Project Brief & Lab Manual v2*:
