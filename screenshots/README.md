@@ -5,6 +5,10 @@ Group 1 · ESLSCA AWS Cloud Project · Region **Europe (Stockholm) eu-north-1**
 - **Live website (S3):** http://eslsca-cloud-group1-2026.s3-website.eu-north-1.amazonaws.com (must be `http://`, not https)
 - **Backend API (EC2):** http://56.228.35.64:3000
 
+## Changing the website design
+
+Edits go live automatically. Edit `frontend/index.src.html`, run `powershell -File frontend/build.ps1` (it rebuilds `frontend/index.html`), then commit and push to `main`. A GitHub Action (`.github/workflows/deploy-frontend.yml`) uploads the page to S3 within about a minute; watch it under the repo's **Actions** tab. No AWS login needed. GitHub signs in to AWS with a short-lived token, and its role can only upload `index.html` to our bucket. Changes to `backend/server.js` are **not** deployed automatically; those still go to EC2 by hand.
+
 ## The screenshots, in the order we deployed
 
 | # | File | What it shows | Brief step |

@@ -1,0 +1,36 @@
+# Uploads the website to S3 whenever frontend/index.html changes on main.
+# No AWS keys are stored here: GitHub signs in to AWS with a short-lived token
+# (OIDC) and the role can only upload index.html to our bucket.
+name: Deploy website to S3
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/index.html']
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  EC2_API: http://56.228.35.64:3000   # change this if the EC2 public IP changes
+  BUCKET: eslsca-cloud-group1-2026
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::737428117362:role/campusconnect-github-deploy
+          aws-region: eu-north-1
+
+      - name: Point the page at the EC2 API and upload it
+        run: |
+          sed "s#http://YOUR-EC2-PUBLIC-IP:3000#${EC2_API}#" frontend/index.html > index.html
+          grep -q "const API = '${EC2_API}'" index.html || { echo "API address not found in index.html"; exit 1; }
+          aws s3 cp index.html "s3://${BUCKET}/index.html" --content-type text/html
+          echo "Live: http://${BUCKET}.s3-website.eu-north-1.amazonaws.com"
