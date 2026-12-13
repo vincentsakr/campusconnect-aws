@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How we put CampusConnect on the cloud</title>
+<style>
+@page{size:A4;margin:14mm 15mm 16mm}
+*{box-sizing:border-box}
+body{font:11pt/1.5 "Segoe UI",Arial,sans-serif;color:#1d2733;margin:0}
+h1{font-size:24pt;margin:0 0 4px;color:#0E2238}
+.sub{color:#56616C;margin:0 0 16px}
+h2{font-size:13.5pt;color:#0E2238;margin:0 0 6px;break-after:avoid}
+h2 .n{display:inline-block;background:#FFC72C;color:#0E2238;border-radius:3px;padding:0 7px;margin-right:6px}
+.tag{display:inline-block;font-size:8.5pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0E2238;border-radius:3px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.tag.s3{background:#1B7F4B}.tag.test{background:#8A5A00}
+p{margin:5px 0}
+ul{margin:5px 0;padding-left:20px}li{margin:2px 0}
+.shot{break-inside:avoid;border-top:3px solid #0E2238;padding-top:10px;margin:0 0 18px}
+.shot img{display:block;width:100%;max-height:112mm;object-fit:contain;object-position:left top;border:1px solid #C9D0D6;margin:8px 0}
+.shot img.phone{width:auto;max-height:120mm}
+.lbl{font-weight:700;color:#0E2238}
+.box{background:#F2F4F3;border-left:4px solid #FFC72C;padding:9px 12px;margin:10px 0}
+.flow{display:flex;align-items:center;gap:8px;margin:12px 0;font-weight:700;font-size:10.5pt}
+.flow div{flex:1;border:2px solid #0E2238;border-radius:4px;padding:8px;text-align:center}
+.flow div small{display:block;font-weight:400;color:#56616C}
+.flow span{font-size:16pt;color:#0E2238}
+code{font:9.5pt Consolas,monospace;background:#E8ECEA;padding:1px 4px;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:10pt;margin:8px 0}
+td{border:1px solid #C9D0D6;padding:5px 8px;vertical-align:top}
+.pb{break-before:page}
+</style></head><body>
+
+<h1>How we put CampusConnect on the cloud</h1>
+<p class="sub">ESLSCA AWS Cloud Project · Group 1 · explained screenshot by screenshot</p>
+
+<p><b>The big idea.</b> Our project has two parts, and each lives on a different AWS service:</p>
+<ul>
+<li><b>The website</b> (the page you see) is one file, <code>index.html</code>, stored on <b>Amazon S3</b>. S3 holds files and serves them to anyone on the internet.</li>
+<li><b>The backend</b> (the "brain": events and registrations) is a Node.js program, <code>server.js</code>, running on <b>Amazon EC2</b>, a computer we rent from Amazon that stays on 24/7.</li>
+</ul>
+<div class="flow">
+<div>Your phone / laptop<small>opens the link</small></div><span>→</span>
+<div>Amazon S3<small>sends the website</small></div><span>→</span>
+<div>Amazon EC2<small>sends events, saves registrations</small></div>
+</div>
+<div class="box"><b>Live links</b> (type <code>http://</code>, not https)<br>
+Website: <code>http://eslsca-cloud-group1-2026.s3-website.eu-north-1.amazonaws.com</code><br>
+Backend: <code>http://56.228.35.64:3000</code><br>
+Region: <b>Europe (Stockholm) eu-north-1</b> for everything, because the brief says EC2 and S3 must be in the same region.<br>
+Demo logins: student <code>Mohab.Hassan24d@eslsca.edu.eg</code> / <code>123</code> · admin <code>admin</code> / <code>123</code></div>
+<p>We set everything up by typing commands in <b>AWS CloudShell</b> (a terminal inside the AWS website) instead of clicking through forms. The result is exactly the same. The screenshots below show that result in the AWS console, in the order we built it.</p>
+
+<div class="shot pb">
+<h2><span class="n">1</span>Our server is running on EC2 <span class="tag">EC2</span></h2>
+<img src="../01-ec2-instance-running-t3micro.jpg">
+<p><span class="lbl">What you're seeing:</span> the EC2 <b>Instances</b> page. Our instance <b>Group1-Backend</b> has the status <b>Running</b>. Its type is <b>t3.micro</b> (free tier), it runs <b>Amazon Linux 2023</b>, and its public IP address is <b>56.228.35.64</b>.</p>
+<p><span class="lbl">Why it matters:</span> this is the computer in Amazon's data centre where our backend lives. The public IP is how the website finds it.</p>
+</div>
+
+<div class="shot">
+<h2><span class="n">2</span>The firewall: which ports are open <span class="tag">EC2</span></h2>
+<img src="../02-security-group-inbound-rules-22-80-3000.jpg">
+<p><span class="lbl">What you're seeing:</span> the <b>security group</b> <code>Group1-Backend-SG</code> and its 3 <b>inbound rules</b>: <b>SSH port 22</b>, <b>HTTP port 80</b> and <b>Custom TCP port 3000</b>, all from <code>0.0.0.0/0</code> (anyone).</p>
+<p><span class="lbl">Why it matters:</span> a security group is the server's firewall. Port 22 lets us log in, 80 is normal web traffic, and <b>3000 is where our app listens</b>. Without 3000 the website couldn't talk to the backend.</p>
+</div>
+
+<div class="shot pb">
+<h2><span class="n">3</span>Starting the backend on the server <span class="tag">EC2</span></h2>
+<img src="../03-ec2-instance-connect-download-and-start-backend.jpg">
+<p><span class="lbl">What you're seeing:</span> a terminal <b>on the EC2 server</b>, opened straight from the AWS website (<b>EC2 → Connect → EC2 Instance Connect</b>). The command downloads our <code>server.js</code> from GitHub and starts it with Node.js. The output says <i>"CampusConnect API running on port 3000"</i>, and the test shows <i>"Backend Connected Successfully!"</i>.</p>
+<p><span class="lbl">Why it matters:</span> this is the moment the backend went live on the cloud.</p>
+</div>
+
+<div class="shot">
+<h2><span class="n">4</span>Making the backend stay on <span class="tag">EC2</span></h2>
+<img src="../04-ec2-backend-running-as-service.jpg">
+<p><span class="lbl">What you're seeing:</span> a small settings file that turns our backend into a <b>systemd service</b>, followed by the word <b>active</b>.</p>
+<p><span class="lbl">Why it matters:</span> at first the backend stopped whenever we closed the terminal. As a service, Linux keeps it running, restarts it if it crashes, and starts it again after a reboot.</p>
+</div>
+
+<div class="shot pb">
+<h2><span class="n">5</span>The website file in the S3 bucket <span class="tag s3">S3</span></h2>
+<img src="../05-s3-bucket-index-html-uploaded.jpg">
+<p><span class="lbl">What you're seeing:</span> our S3 bucket <b>eslsca-cloud-group1-2026</b> with one file in it: <b>index.html</b>, the whole website.</p>
+<p><span class="lbl">Why it matters:</span> a bucket is like an online folder. Before uploading, we put the EC2 address into the website code (<code>const API = 'http://56.228.35.64:3000'</code>) so the page knows where the backend is.</p>
+</div>
+
+<div class="shot">
+<h2><span class="n">6</span>Letting the public see the website <span class="tag s3">S3</span></h2>
+<img src="../06-s3-public-access-off-and-bucket-policy.jpg">
+<p><span class="lbl">What you're seeing:</span> the bucket's <b>Permissions</b> tab. <b>Block all public access</b> is <b>Off</b>, and below it is our <b>bucket policy</b>: <code>"Effect": "Allow"</code>, <code>"Principal": "*"</code>, <code>"Action": "s3:GetObject"</code> on <code>arn:aws:s3:::eslsca-cloud-group1-2026/*</code>.</p>
+<p><span class="lbl">Why it matters:</span> by default nobody can open files in a bucket. The policy says "anyone (<code>*</code>) may read every file (<code>/*</code>)", so visitors can load the page.</p>
+</div>
+
+<div class="shot pb">
+<h2><span class="n">7</span>Turning the bucket into a website <span class="tag s3">S3</span></h2>
+<img src="../07-s3-static-website-hosting-enabled.jpg">
+<p><span class="lbl">What you're seeing:</span> the bucket's <b>Properties</b> tab, with <b>Static website hosting: Enabled</b> and the <b>bucket website endpoint</b> (our website link) at the bottom.</p>
+<p><span class="lbl">Why it matters:</span> this switch gives the bucket a website address and makes <code>index.html</code> the home page.</p>
+</div>
+
+<div class="shot">
+<h2><span class="n">8</span>The live website <span class="tag test">Result</span></h2>
+<img src="../08-live-app-home-from-s3.png">
+<p><span class="lbl">What you're seeing:</span> the website opened from the S3 link. The "Next stop" sign and the list of events are real data loaded <b>from EC2</b>.</p>
+<p><span class="lbl">Why it matters:</span> both tiers are working together: S3 sent the page, and the page fetched the events from EC2.</p>
+</div>
+
+<div class="shot pb">
+<h2><span class="n">9</span>Registering for an event <span class="tag test">Result</span></h2>
+<img src="../09-live-app-registration-confirmed.png">
+<p><span class="lbl">What you're seeing:</span> a (demo) student registered for the CV &amp; LinkedIn Clinic. The confirmation shows reference <b>CC-00001</b>, and the seats went from <b>30 to 29</b>.</p>
+<p><span class="lbl">Why it matters:</span> the registration was sent to EC2 and saved there. Everyone who opens the site now sees 29 seats.</p>
+</div>
+
+<div class="shot">
+<h2><span class="n">10</span>Proof: the registration arrives on the server <span class="tag test">Proof</span></h2>
+<img src="../10-proof-registration-arrives-on-ec2-log.jpg">
+<p><span class="lbl">What you're seeing:</span> the EC2 server's live log (<code>tail -f ~/app/app.log</code>) inside the AWS console. The line <code>REGISTER #1 Demo Student (DEMO-001) -&gt; CV &amp; LinkedIn Clinic</code> appeared the second we clicked Register.</p>
+<p><span class="lbl">Why it matters:</span> this is the best proof it's really on the cloud. Do it live in the presentation: let the doctor register on their phone and watch the line appear.</p>
+</div>
+
+<div class="shot pb">
+<h2><span class="n">11</span>The instructor's check: Test Backend Connection <span class="tag test">Proof</span></h2>
+<img src="../11-live-app-test-backend-connection-json.png">
+<p><span class="lbl">What you're seeing:</span> the site's <b>System status</b> page (link in the footer). After clicking <b>Test Backend Connection</b>, it shows live <b>JSON</b> from EC2: <i>"Backend Connected Successfully!"</i>, the number of events, registrations and the server time.</p>
+<p><span class="lbl">Why it matters:</span> this is the exact verification step the project brief asks for.</p>
+</div>
+
+<div class="shot">
+<h2><span class="n">12</span>It works on phones too <span class="tag test">Result</span></h2>
+<img class="phone" src="../12-live-app-on-phone.png">
+<p><span class="lbl">What you're seeing:</span> the same live link on a phone-sized screen.</p>
+<p><span class="lbl">Why it matters:</span> it's a public address on AWS, not a laptop, so anyone can open it from anywhere.</p>
+</div>
+
+<div class="shot pb">
+<h2><span class="n">13</span>Everything in one summary <span class="tag">CloudShell</span></h2>
+<img src="../13-cloudshell-summary-of-all-resources.jpg">
+<p><span class="lbl">What you're seeing:</span> AWS <b>CloudShell</b> listing everything we built: the instance (running, t3.micro, 56.228.35.64), the open ports (80, 22, 3000 from 0.0.0.0/0), the website setting (home page <code>index.html</code>) and the uploaded file.</p>
+<p><span class="lbl">Why it matters:</span> one screenshot that shows the whole setup at once. It's a good slide to finish the "how we built it" part.</p>
+</div>
+
+<div class="shot">
+<h2>Words to know</h2>
+<table>
+<tr><td><b>Region</b></td><td>Which AWS data-centre location you use (ours: Stockholm)</td></tr>
+<tr><td><b>EC2 instance</b></td><td>A virtual computer you rent from AWS</td></tr>
+<tr><td><b>S3 bucket</b></td><td>An online folder for files, which can act as a simple website</td></tr>
+<tr><td><b>Security group</b></td><td>The firewall that decides which ports are open on the EC2</td></tr>
+<tr><td><b>Port</b></td><td>A numbered "door" on a computer (22 = login, 80 = web, 3000 = our app)</td></tr>
+<tr><td><b>Bucket policy</b></td><td>A rule saying who can read the bucket's files</td></tr>
+<tr><td><b>Public IP</b></td><td>The internet address of our EC2 (56.228.35.64). It changes if the instance is stopped, so don't stop it.</td></tr>
+<tr><td><b>JSON</b></td><td>The simple text format the backend uses to send data</td></tr>
+</table>
+<div class="box"><b>Bonus:</b> website changes pushed to GitHub go live on S3 by themselves within about a minute (a GitHub Action does the upload).<br>
+<b>After grading:</b> terminate the EC2 instance, delete the S3 bucket and the IAM role <code>campusconnect-github-deploy</code>.</div>
+</div>
+</body></html>
