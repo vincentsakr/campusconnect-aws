@@ -169,9 +169,9 @@ Also follow `lectures/Presentation Guidelines.pdf`. **Design reference:** `refer
 
 ## 7. Known limits (be ready for Q&A)
 
-- **The Admin tab has no password.** Anyone with the link can see registrations and create events. Use **fake data only**.
-- Registrations can be made with any student ID, and fake sign-ups can fill seats. There's no real login, which the brief doesn't require.
-- Data lives in memory: there's no database, because the brief only asks for S3 + EC2.
+- **Demo logins use simple passwords** (`admin` / `123`, student / `123`), and they are public in this repo. The server checks them (admin-only actions return 403 without the admin login), but they are for the demo only. Use **fake data only**.
+- Registrations can be made with any student ID, and fake sign-ups can fill seats. Real university accounts aren't required by the brief.
+- There's no database: data lives in memory and is saved to `~/app/data.json` on the EC2, because the brief only asks for S3 + EC2.
 - **Optional fix if your doctor cares:** add an `ADMIN_KEY` check to `GET /registrations` and `POST /events` in `server.js`, plus a password box in the Admin tab. Start it with `ADMIN_KEY=something nohup node server.js > app.log 2>&1 &`.
 
 ## 8. Notes for Mohab's Claude
