@@ -3,224 +3,610 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CampusConnect | University Events</title>
+<title>CampusConnect · Events at ESLSCA</title>
+<meta name="description" content="Every ESLSCA campus event on one line. Browse what's on and register with your student ID in seconds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E2238'/%3E%3Cpath d='M16 4v24' stroke='%23FFC72C' stroke-width='3'/%3E%3Ccircle cx='16' cy='11' r='4.5' fill='%230E2238' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='22' r='4.5' fill='%230E2238' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
 /*FONTS*/
-:root{--navy:#161E2D;--squid:#232F3E;--line:#3F5068;--orange:#FF9900;--grey:#EAEDED;--mute:#C3CDD9;--ok:#2FB5A6;--bad:#E8404A;
---disp:'CC Display','Arial Black',sans-serif;--body:'CC Body','Segoe UI',Arial,sans-serif}
+:root{
+  --navy:#0E2238;--navy-2:#16314F;--sign:#FFC72C;
+  --ground:#F2F4F3;--panel:#FFFFFF;--rule:#D6DCD9;--rule-2:#E7EBE9;
+  --ink:#12161B;--ink-2:#46515C;--ink-3:#6A7682;
+  --l-careers:#C8102E;--l-tech:#0B5FB0;--l-social:#1A7F3C;--l-culture:#F0A500;--l-sports:#6B3FA0;--l-workshops:#00766C;
+  --ok:#1A7F3C;--bad:#B42318;
+  --font:'Overpass','Segoe UI',system-ui,sans-serif;
+  --r:4px;--ease:cubic-bezier(.16,1,.3,1)
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:radial-gradient(circle at 80% 0%,#2A3D5C,var(--navy) 55%) fixed;color:#fff;font-family:var(--body);font-size:16px;line-height:1.5;min-height:100vh}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
-.logo{font-family:var(--disp);font-size:24px;letter-spacing:.5px}.logo span{color:var(--orange)}
-nav{margin-left:auto;display:flex;gap:6px}
-nav button{background:none;border:1px solid transparent;color:var(--mute);font:600 15px var(--body);padding:8px 16px;border-radius:999px;cursor:pointer}
-nav button:hover{color:#fff}nav button[aria-selected=true]{color:var(--navy);background:var(--orange)}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}.dot.on{background:var(--ok)}.dot.off{background:var(--bad)}
-.hero{padding:56px 0 32px}
-h1{font-family:var(--disp);font-size:clamp(34px,5vw,56px);line-height:1.05;max-width:760px;text-wrap:balance}
-h1 em{font-style:normal;color:var(--orange)}
-.hero p{color:var(--mute);font-size:19px;max-width:620px;margin-top:16px}
-.stack{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
-.stack span{font-size:13px;font-weight:600;background:var(--squid);border:1px solid var(--line);border-radius:6px;padding:4px 10px}
-.stack b{color:var(--orange)}
-h2{font-family:var(--disp);font-size:26px;margin:8px 0 18px}
-section[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:48px}
-.card{background:var(--squid);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:20px}
-.meta{color:var(--mute);font-size:14px}
-.bar{height:6px;background:var(--navy);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--orange)}
-.btn{background:var(--orange);color:var(--navy);border:none;border-radius:8px;padding:11px 20px;font:600 15px var(--body);cursor:pointer;transition:transform .1s,filter .15s}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn.ghost{background:none;color:#fff;border:1px solid var(--line)}
-.card .btn{margin-top:auto}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--mute)}
-input,select{background:var(--navy);border:1px solid var(--line);border-radius:8px;color:#fff;font:16px var(--body);padding:11px 12px}
-input:focus,select:focus,.btn:focus-visible,nav button:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
-.msg{font-size:15px;min-height:1.5em}.msg.ok{color:var(--ok)}.msg.bad{color:#FF8A92}
-dialog{margin:auto;background:var(--squid);color:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;width:min(440px,92vw)}
-dialog::backdrop{background:rgba(10,14,22,.7)}
-dialog h2{font-size:22px;margin:0 0 4px}
-.row{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
-.panel{background:var(--squid);border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:24px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+html{scroll-behavior:smooth;scrollbar-color:#9AA6B0 var(--ground);-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.55 var(--font);font-feature-settings:"tnum" 1;min-height:100vh;display:flex;flex-direction:column}
+::selection{background:var(--sign);color:var(--navy)}
+input,button{font:inherit;color:inherit}
+input{caret-color:var(--navy)}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--sign);outline-offset:2px;border-radius:2px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header */
+.top{background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.brand b{font-weight:800;font-size:21px;letter-spacing:-.01em}
+.brand small{display:block;font-size:12.5px;color:#B9C6D4;font-weight:600;line-height:1.1;margin-top:1px}
+.top nav{margin-left:auto;display:flex;gap:4px}
+.top nav a{font-weight:600;font-size:15px;color:#DCE4EC;text-decoration:none;padding:8px 14px;border-radius:var(--r)}
+.top nav a:hover{color:#fff;background:var(--navy-2)}
+
+/* Intro */
+.intro{padding:52px 0 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:start}
+h1{font-size:clamp(36px,4.6vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.lede{font-size:19px;color:var(--ink-2);max-width:46ch;margin-top:18px}
+.counts{display:flex;gap:28px;margin-top:28px;color:var(--ink-2);font-size:15px}
+.counts b{display:block;font-size:30px;line-height:1;color:var(--ink);font-weight:800;margin-bottom:4px}
+
+/* Next-stop station sign */
+.sign{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 1px 2px rgba(14,34,56,.06),0 12px 32px -12px rgba(14,34,56,.18);overflow:hidden}
+.sign h2{background:var(--sign);color:var(--navy);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:9px 20px;display:flex;justify-content:space-between}
+.sign .body{padding:22px 22px 22px}
+.sign h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
+.sign .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15px;color:var(--ink-2)}
+.sign .facts span{display:flex;gap:8px;align-items:center}
+.sign .act{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule-2)}
+.sign.loading .body{min-height:226px}
+
+/* Line badges */
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink-2)}
+.badge i{font-style:normal;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 6px;border-radius:3px;background:var(--c);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.badge i.dk{color:#1A1300}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);border:0;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;transition:background .2s var(--ease),transform .12s var(--ease)}
+.btn:hover{background:#1B3B60}.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#C9D0D6;color:#56616C;cursor:not-allowed}
+.btn.quiet{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--rule)}
+.btn.quiet:hover{background:#E8ECEA}
+
+/* Filter bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(242,244,243,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding:12px 0}
+.lines{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.lines button{flex:none;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 6px;border-radius:var(--r);border:1px solid var(--rule);background:var(--panel);font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.lines button.all{padding:0 14px}
+.lines button i{font-style:normal;display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 5px;border-radius:3px;background:var(--c);color:#fff;font-size:11.5px;font-weight:800}
+.lines button i.dk{color:#1A1300}
+.lines button:hover{border-color:#AEB8B3;color:var(--ink)}
+.lines button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.search{position:relative;flex:none;width:240px}
+.search svg{position:absolute;left:12px;top:50%;translate:0 -50%;color:var(--ink-3)}
+.search input{width:100%;height:36px;border:1px solid var(--rule);border-radius:var(--r);background:var(--panel);padding:0 12px 0 36px;font-size:15px}
+.search input::placeholder{color:var(--ink-3)}
+
+/* The route */
+.route{padding:20px 0 64px}
+.month{display:grid;grid-template-columns:88px 40px minmax(0,1fr);align-items:center;margin-top:28px}
+.month h2{grid-column:3;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.month::before{content:"";grid-column:2;justify-self:center;width:14px;height:4px;background:var(--navy);border-radius:2px}
+.stop{display:grid;grid-template-columns:88px 40px minmax(0,1fr);position:relative}
+.stop .when{padding-top:22px;text-align:right;padding-right:14px}
+.stop .when b{display:block;font-size:34px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.stop .when span{font-size:13px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.rail{position:relative;display:flex;justify-content:center}
+.rail::before{content:"";position:absolute;top:0;bottom:0;width:4px;background:var(--navy);transform-origin:top;animation:draw 1s var(--ease) both}
+.route.drawn .rail::before{animation:none}
+.stop:first-of-type .rail::before{top:30px}
+.rail .st{position:relative;margin-top:24px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 0 0 3px var(--ground)}
+.stop.full .rail .st{border-color:#AAB3BB;background:var(--ground)}
+.card{margin:10px 0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px 20px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.stop:hover .card{border-color:#B9C3BE;box-shadow:0 8px 24px -14px rgba(14,34,56,.25)}
+.card h3{font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:10px 0 6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--ink-2)}
+.meta span{display:inline-flex;gap:7px;align-items:center}
+.card p.desc{color:var(--ink-2);margin-top:10px;max-width:68ch}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;flex-wrap:wrap}
+.seats{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-2);min-width:220px}
+.seats .gauge{width:120px;height:6px;background:var(--rule-2);border-radius:3px;overflow:hidden}
+.seats .gauge i{display:block;height:100%;background:var(--c);border-radius:3px}
+.seats b{color:var(--ink);font-weight:700}
+.seats.low b{color:var(--bad)}
+
+/* Inline registration */
+.reg{margin-top:18px;padding-top:18px;border-top:1px solid var(--rule-2)}
+.reg form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.reg label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.reg input{height:44px;border:1px solid #BFC8C4;border-radius:var(--r);padding:0 12px;font-size:16px;background:#fff;transition:border-color .15s}
+.reg input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(255,199,44,.55)}
+.reg .row{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.reg .err{color:var(--bad);font-size:14.5px;font-weight:600}
+.reg small{grid-column:1/-1;color:var(--ink-3);font-size:13px}
+
+/* Ticket confirmation */
+.ticket{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) 170px;border:1px solid var(--rule);border-radius:var(--r);overflow:hidden;animation:issue .5s var(--ease) both}
+.ticket .main{padding:16px 20px;background:#fff}
+.ticket .main strong{display:flex;align-items:center;gap:8px;color:var(--ok);font-size:15px}
+.ticket .main p{margin-top:6px;color:var(--ink-2);font-size:14.5px}
+.ticket .stub{background:var(--navy);color:#fff;padding:16px 18px;border-left:2px dashed #3C5878;display:flex;flex-direction:column;justify-content:center}
+.ticket .stub span{font-size:12px;color:#B9C6D4;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.ticket .stub b{font-size:22px;font-weight:800;letter-spacing:.02em}
+
+/* States */
+.note{margin:28px 0 0 128px;padding:22px;border:1px dashed #B7C1BC;border-radius:var(--r);color:var(--ink-2);background:var(--panel);max-width:640px}
+.note b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.note .btn{margin-top:14px}
+.ghost{background:linear-gradient(90deg,var(--rule-2),#F6F8F7,var(--rule-2));background-size:200% 100%;animation:shimmer 1.4s linear infinite;border-radius:3px;height:14px;margin:10px 0}
+
+/* How it works */
+.how{background:var(--panel);border-top:1px solid var(--rule);padding:56px 0 64px}
+.how h2{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.how .sub{color:var(--ink-2);margin-top:6px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;position:relative}
+.steps::before{content:"";position:absolute;left:11px;right:calc(33.33% - 11px);top:9px;height:4px;background:var(--navy)}
+.steps li{position:relative;padding-right:32px}
+.steps li::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--navy);position:relative;margin-bottom:18px}
+.steps li:last-child::before{border-color:var(--sign);background:var(--navy)}
+.steps h3{font-size:18px;font-weight:800}
+.steps p{color:var(--ink-2);margin-top:6px;max-width:34ch}
+
+/* System status view */
+.status{padding:52px 0 72px}
+.status h1{font-size:clamp(32px,4vw,46px)}
+.health{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;padding:8px 14px;border-radius:var(--r);background:var(--panel);border:1px solid var(--rule)}
+.health .dot{width:10px;height:10px;border-radius:50%;background:#AAB3BB}
+.health.up .dot{background:var(--ok)}
+.health.down .dot{background:var(--bad)}
+.arch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:40px 0 36px;position:relative;max-width:900px}
+.arch::before{content:"";position:absolute;left:11px;right:calc(33.33% - 11px);top:9px;height:4px;background:var(--navy)}
+.arch div{position:relative;padding-right:24px}
+.arch div::before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--navy);position:relative;margin-bottom:14px}
+.arch b{display:block;font-size:17px}.arch span{color:var(--ink-2);font-size:14.5px}
+.console{background:var(--navy);border-radius:var(--r);padding:20px;max-width:900px}
+.console pre{margin-top:16px;color:#D8E4F0;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;min-height:150px;background:#0A192B;border-radius:3px;padding:16px}
+.console .btn{background:var(--sign);color:var(--navy)}
+.console .btn:hover{background:#FFD45C}
+
+/* Account */
+.who{display:flex;align-items:center;gap:10px}
+.top .btn.sign-in{height:38px;background:var(--sign);color:var(--navy)}
+.top .btn.sign-in:hover{background:#FFD45C}
+.who .name{font-size:14px;color:#DCE4EC;font-weight:600}
+.who a.link,.who button.link{background:none;border:0;color:#fff;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;padding:8px 10px;border-radius:var(--r)}
+.who a.link:hover,.who button.link:hover{background:var(--navy-2)}
+.view{padding:48px 0 72px}
+.view h1{font-size:clamp(32px,4vw,46px)}
+.auth{max-width:440px}
+.auth form{display:grid;gap:16px;margin-top:28px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:24px}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
+.auth input,.grid-form input,.grid-form select,.grid-form textarea,.pick select{height:44px;border:1px solid #BFC8C4;border-radius:var(--r);padding:0 12px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff}
+.grid-form textarea{height:auto;padding:10px 12px;resize:vertical}
+.auth input:focus,.grid-form :is(input,select,textarea):focus,.pick select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(255,199,44,.55)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.err{color:var(--bad);font-size:14.5px;font-weight:600}
+.list{display:grid;gap:12px;margin-top:28px;max-width:760px}
+.list .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 20px}
+.list .item h3{font-size:18px;font-weight:800;margin:6px 0 2px}
+.list .item .ref{text-align:right;font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.list .item .ref b{display:block;font-size:20px;color:var(--navy);letter-spacing:.02em}
+.admin-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.live{font-size:13.5px;font-weight:700;color:var(--ok);display:inline-flex;align-items:center;gap:8px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}
+.stats div{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;color:var(--ink-2);font-size:14px}
+.stats b{display:block;font-size:30px;line-height:1.1;color:var(--ink);font-weight:800}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:22px;margin-bottom:20px}
+.panel h2{font-size:20px;font-weight:800}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.pick select{height:38px;font-size:15px}
+.table{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:13px}
-td{font-variant-numeric:tabular-nums}
-.empty{color:var(--mute);padding:14px 0}
-pre{background:#0E1420;border:1px solid var(--line);border-radius:10px;padding:18px;color:#BFE9E3;font:14px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-word;margin-top:16px;min-height:120px}
-.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px;color:var(--mute);font-size:15px}
-.flow b{background:var(--navy);border:1px solid var(--line);color:#fff;border-radius:8px;padding:8px 14px}.flow b.o{border-color:var(--orange)}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding:20px 0 28px;margin-top:20px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule-2);white-space:nowrap}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700}
+tbody tr.new{animation:flash 2.4s var(--ease)}
+td.empty{color:var(--ink-3);white-space:normal;padding:22px 10px}
+.grid-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.grid-form .wide{grid-column:1/-1}
+@keyframes flash{from{background:#FFF1C2}to{background:transparent}}
+.btn,.who .link,.seats span{white-space:nowrap}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}.grid-form{grid-template-columns:1fr 1fr}
+  .who .name,.top nav{display:none}
+  .top .wrap{gap:12px}.who{margin-left:auto;gap:2px}.who .link{padding:8px 8px;font-size:14px}
+  .brand b{font-size:19px}
+  .seats{min-width:0}.seats .gauge{width:64px}
+  .sign .act .btn{padding:0 16px}
+}
+
+footer{margin-top:auto;background:var(--navy);color:#B9C6D4;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;padding:28px 0;flex-wrap:wrap}
+footer b{color:#fff}
+footer nav{display:flex;gap:20px}
+footer a{color:#DCE4EC}
+footer a:hover{color:#fff}
+footer p.fine{flex-basis:100%;font-size:13px;color:#8FA2B6}
+
+@keyframes draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes issue{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+@media (max-width:900px){
+  .intro{grid-template-columns:1fr;gap:32px;padding-top:36px}
+  .search{width:180px}
+}
+@media (max-width:640px){
+  .top nav a:not(.keep){display:none}
+  .brand small{display:none}
+  .bar .wrap{flex-wrap:wrap}
+  .search{width:100%;order:-1}
+  .month,.stop{grid-template-columns:52px 28px minmax(0,1fr)}
+  .stop .when{padding-right:8px}
+  .stop .when b{font-size:26px}
+  .stop .when span{font-size:11.5px}
+  .rail .st{width:18px;height:18px;border-width:4px}
+  .card{padding:16px}
+  .reg form{grid-template-columns:1fr}
+  .note{margin-left:0}
+  .steps,.arch{grid-template-columns:1fr;gap:26px}
+  .steps::before,.arch::before{left:9px;right:auto;top:11px;bottom:11px;width:4px;height:auto}
+  .steps li,.arch div{padding-left:42px;padding-right:0}
+  .steps li::before,.arch div::before{position:absolute;left:0;top:0}
+  .ticket{grid-template-columns:1fr}.ticket .stub{border-left:0;border-top:2px dashed #3C5878}
+  .sign .facts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="logo">Campus<span>Connect</span></div>
-  <span class="pill" title="Live status of the EC2 backend"><span class="dot" id="dot"></span><span id="status">Checking backend…</span></span>
-  <nav role="tablist">
-    <button role="tab" aria-selected="true" data-tab="events">Events</button>
-    <button role="tab" aria-selected="false" data-tab="admin">Admin</button>
-    <button role="tab" aria-selected="false" data-tab="cloud">Cloud check</button>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-host" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></symbol>
+</svg>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="#16314F"/><path d="M17 4v26" stroke="#FFC72C" stroke-width="3.2"/><circle cx="17" cy="11.5" r="4.6" fill="#16314F" stroke="#fff" stroke-width="2.6"/><circle cx="17" cy="23" r="4.6" fill="#16314F" stroke="#fff" stroke-width="2.6"/></svg>
+    <span><b>CampusConnect</b><small>Events at ESLSCA</small></span>
+  </a>
+  <nav aria-label="Main"><a href="#events" class="keep">Events</a><a href="#how">How it works</a></nav>
+  <div class="who" id="who"><a class="btn sign-in" href="#signin">Sign in</a></div>
 </div></header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1>Every campus event, <em>one click</em> to register.</h1>
-    <p>Browse university events and save your seat with your name, email and student ID.</p>
-    <div class="stack"><span>Frontend: <b>Amazon S3</b></span><span>Backend API: <b>Amazon EC2</b> · Node.js</span><span>Data: live JSON</span></div>
-  </div>
-
-  <section id="events">
-    <h2>Upcoming events</h2>
-    <div class="grid" id="eventGrid"><p class="empty">Loading events from EC2…</p></div>
+<div id="app">
+<main id="home">
+  <section class="wrap intro">
+    <div>
+      <h1>Every campus event, on one line.</h1>
+      <p class="lede">Career fairs, workshops, matches and nights out at ESLSCA. Pick a stop, register with your student ID and your seat is saved.</p>
+      <div class="counts" id="counts" aria-live="polite"></div>
+    </div>
+    <article class="sign loading" id="next" aria-label="Next event"><h2><span>Next stop</span><span id="nextDate"></span></h2><div class="body"><div class="ghost" style="width:40%"></div><div class="ghost" style="width:80%;height:28px"></div><div class="ghost" style="width:65%"></div><div class="ghost" style="width:55%"></div></div></article>
   </section>
 
-  <section id="admin" hidden>
-    <div class="panel">
-      <h2>Create an event</h2>
-      <form id="eventForm">
-        <div class="two">
-          <label>Title<input name="title" required maxlength="80"></label>
-          <label>Date<input name="date" type="date" required></label>
-          <label>Place<input name="place" required maxlength="80"></label>
-          <label>Seats<input name="seats" type="number" min="1" max="5000" required value="50"></label>
-        </div>
-        <div><button class="btn">Create event</button></div>
-        <p class="msg" id="eventMsg" role="status"></p>
-      </form>
-    </div>
-    <div class="panel">
-      <h2>Registrations</h2>
-      <div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Event</th><th>Name</th><th>Email</th><th>Student ID</th><th>Time</th></tr></thead><tbody id="regRows"></tbody></table></div>
-    </div>
-  </section>
+  <div class="bar" id="events"><div class="wrap">
+    <div class="lines" id="lines" role="group" aria-label="Filter by category"></div>
+    <label class="search"><span class="sr">Search events</span><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search events or places" autocomplete="off"></label>
+  </div></div>
 
-  <section id="cloud" hidden>
-    <div class="panel">
-      <h2>Cloud architecture check</h2>
-      <div class="flow"><b>User's browser</b> → <b class="o">Amazon S3 (this website)</b> → <b class="o">Amazon EC2 (Node.js API :3000)</b> → JSON back</div>
-      <button class="btn" id="testBtn">Test Backend Connection</button>
-      <pre id="output">Click the button to fetch data from EC2...</pre>
-    </div>
-  </section>
+  <section class="wrap route" id="route" aria-live="polite"></section>
+
+  <section class="how" id="how"><div class="wrap">
+    <h2>How registering works</h2>
+    <p class="sub">No account, no app. Three stops and you're in.</p>
+    <ol class="steps">
+      <li><h3>Pick an event</h3><p>Browse by date or filter by category. Seat counts are live, so what you see is what's left.</p></li>
+      <li><h3>Register with your student ID</h3><p>Your name, your email and your ESLSCA student ID. One registration per student per event.</p></li>
+      <li><h3>Show your reference at the door</h3><p>You get a CampusConnect reference straight away. Keep it on your phone for check-in.</p></li>
+    </ol>
+  </div></section>
 </main>
 
-<dialog id="regDialog">
-  <form id="regForm" method="dialog">
-    <h2 id="regTitle">Register</h2>
-    <p class="meta" id="regMeta"></p>
-    <input type="hidden" name="eventId">
-    <label>Full name<input name="name" required maxlength="80" autocomplete="name"></label>
-    <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-    <label>Student ID<input name="studentId" required maxlength="30"></label>
-    <p class="msg" id="regMsg" role="status"></p>
-    <div class="row"><button type="button" class="btn ghost" id="regCancel">Cancel</button><button class="btn" id="regSubmit">Register</button></div>
-  </form>
-</dialog>
+<main id="status" class="wrap status" hidden>
+  <h1>System status</h1>
+  <p class="lede">How CampusConnect is running right now. This website is served from Amazon S3; event data and registrations come from our API on Amazon EC2.</p>
+  <div class="health" id="health"><span class="dot"></span><span id="healthText">Checking…</span></div>
+  <div class="arch" aria-label="Request path">
+    <div><b>Your browser</b><span>Loads this page</span></div>
+    <div><b>Amazon S3</b><span>Static website hosting</span></div>
+    <div><b>Amazon EC2</b><span>Node.js API on port 3000</span></div>
+  </div>
+  <div class="console">
+    <button class="btn" id="testBtn">Test Backend Connection</button>
+    <pre id="output">Click the button to fetch live data from EC2…</pre>
+  </div>
+  <p style="margin-top:28px"><a href="#">← Back to events</a></p>
+</main>
 
-<footer><div class="wrap">CampusConnect is a fictional company created for the ESLSCA AWS Cloud Group Project. Hosted on Amazon S3 with a Node.js API on Amazon EC2.</div></footer>
+<main id="signin" class="wrap view" hidden>
+  <div class="auth">
+    <h1>Sign in</h1>
+    <p class="lede">Use your ESLSCA email to see your registrations and register faster.</p>
+    <form id="loginForm" novalidate>
+      <label>Email or username<input name="login" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <div class="row"><button class="btn">Sign in</button><span class="err" role="alert"></span></div>
+    </form>
+  </div>
+</main>
+
+<main id="me" class="wrap view" hidden>
+  <h1>My registrations</h1>
+  <p class="lede" id="meLede"></p>
+  <div id="myRegs" class="list"></div>
+</main>
+
+<main id="admin" class="wrap view" hidden>
+  <div class="admin-head"><h1>Admin</h1><span class="live" id="liveNote">Live · refreshes every 5 seconds</span></div>
+  <div class="stats" id="stats"></div>
+  <section class="panel">
+    <div class="panel-head"><h2>Registrations</h2>
+      <label class="pick"><span class="sr">Filter by event</span><select id="regFilter"><option value="">All events</option></select></label></div>
+    <div class="table"><table><thead><tr><th>Ref</th><th>Event</th><th>Name</th><th>Email</th><th>Student ID</th><th>Registered</th></tr></thead><tbody id="regRows"></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2>Create an event</h2>
+    <form id="eventForm" class="grid-form" novalidate>
+      <label class="wide">Title<input name="title" required maxlength="80"></label>
+      <label>Category<select name="category" id="catSelect"></select></label>
+      <label>Date<input name="date" type="date" required></label>
+      <label>Starts<input name="start" type="time" value="18:00"></label>
+      <label>Ends<input name="end" type="time" value="20:00"></label>
+      <label>Place<input name="place" required maxlength="80"></label>
+      <label>Host<input name="host" maxlength="80" placeholder="e.g. Student Union"></label>
+      <label>Seats<input name="seats" type="number" min="1" max="5000" value="50" required></label>
+      <label class="wide">Description<textarea name="description" maxlength="400" rows="3"></textarea></label>
+      <div class="row wide"><button class="btn">Publish event</button><span class="err" role="alert"></span></div>
+    </form>
+  </section>
+</main>
+</div>
+
+<footer><div class="wrap">
+  <div><b>CampusConnect</b> · Events for ESLSCA students</div>
+  <nav aria-label="Footer"><a href="#events">Events</a><a href="#how">How it works</a><a href="#status">System status</a></nav>
+  <p class="fine">A student project for the ESLSCA AWS Cloud course (Group 1). Event listings are sample content.</p>
+</div></footer>
 
 <script>
 // After every EC2 restart the public IP changes: update it here and re-upload to S3.
 const API = 'http://YOUR-EC2-PUBLIC-IP:3000';
 
+const LINES = {
+  Careers:{code:'CR',c:'--l-careers'}, Tech:{code:'TC',c:'--l-tech'}, Workshops:{code:'WS',c:'--l-workshops'},
+  Social:{code:'SO',c:'--l-social'}, Culture:{code:'CU',c:'--l-culture',dark:true}, Sports:{code:'SP',c:'--l-sports'}
+};
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let events = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const line = cat => LINES[cat] || {code:(cat||'EV').slice(0,2).toUpperCase(),c:'--navy'};
+const day = d => new Date(d + 'T00:00');
+const fmt = (d, o) => day(d).toLocaleDateString('en-GB', o);
+const icon = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const badge = cat => { const l = line(cat); return `<span class="badge" style="--c:var(${l.c})"><i class="${l.dark?'dk':''}">${l.code}</i>${esc(cat)}</span>`; };
+const timeOf = e => e.start ? (e.end ? `${e.start}–${e.end}` : e.start) : '';
+
+let events = [], filter = 'All', query = '', open = null;
+const tickets = {};
+
+let session = JSON.parse(sessionStorage.getItem('cc-session') || 'null');
 
 async function api(path, body) {
-  const res = await fetch(API + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const headers = {};
+  if (body) headers['Content-Type'] = 'application/json';
+  if (session) headers.Authorization = 'Bearer ' + session.token;
+  const res = await fetch(API + path, body ? { method:'POST', headers, body:JSON.stringify(body) } : { headers });
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Request failed');
+  if (res.status === 401 && session && path !== '/login') { signOut(); throw new Error('Your session expired. Please sign in again.'); }
+  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
   return data;
 }
-function setStatus(ok) {
-  $('dot').className = 'dot ' + (ok ? 'on' : 'off');
-  $('status').textContent = ok ? 'EC2 backend online' : 'EC2 backend offline';
+
+function paintWho() {
+  const w = $('who');
+  if (!session) { w.innerHTML = '<a class="btn sign-in" href="#signin">Sign in</a>'; return; }
+  const u = session.user;
+  w.innerHTML = `<span class="name">${esc(u.name)}</span>` + (u.role === 'admin' ? '<a class="link" href="#admin">Admin</a>' : '<a class="link" href="#me">My registrations</a>') + '<button class="link" id="signOut">Sign out</button>';
+}
+function signOut() { session = null; sessionStorage.removeItem('cc-session'); paintWho(); if (['#me','#admin'].includes(location.hash)) location.hash = ''; }
+document.addEventListener('click', e => { if (e.target.id === 'signOut') signOut(); });
+
+$('loginForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = Object.fromEntries(new FormData(ev.target)), err = ev.target.querySelector('.err'), btn = ev.target.querySelector('button');
+  if (!f.login.trim() || !f.password) { err.textContent = 'Enter your email and password.'; return; }
+  btn.disabled = true; err.textContent = '';
+  try {
+    session = await api('/login', f);
+    sessionStorage.setItem('cc-session', JSON.stringify(session));
+    ev.target.reset(); paintWho();
+    location.hash = session.user.role === 'admin' ? '#admin' : '#me';
+  } catch (e) { err.textContent = e.message === 'Failed to fetch' ? 'We couldn’t reach the server. Try again in a minute.' : e.message; }
+  btn.disabled = false;
+});
+
+async function loadMine() {
+  if (!session) { location.hash = '#signin'; return; }
+  $('meLede').textContent = 'Signed in as ' + session.user.email + '.';
+  try {
+    const [regs, evs] = await Promise.all([api('/me/registrations'), api('/events')]);
+    const byId = Object.fromEntries(evs.map(e => [e.id, e]));
+    $('myRegs').innerHTML = regs.length ? regs.slice().reverse().map(r => { const e = byId[r.eventId] || {title:r.event, date:'', place:''};
+      return `<div class="item"><div>${badge(e.category || 'Event')}<h3>${esc(e.title)}</h3><span class="meta">${e.date ? esc(fmt(e.date,{weekday:'short',day:'numeric',month:'long'})) : ''}${e.start ? ' · ' + esc(e.start) : ''}${e.place ? ' · ' + esc(e.place) : ''}</span></div>
+        <div class="ref">Reference<b>CC-${String(r.id).padStart(5,'0')}</b></div></div>`; }).join('')
+      : '<div class="note" style="margin:0"><b>No registrations yet.</b>Pick an event and save your seat; it will show up here.<br><a class="btn quiet" href="#events">Browse events</a></div>';
+  } catch (e) { $('myRegs').innerHTML = `<div class="note" style="margin:0"><b>Couldn’t load your registrations.</b>${esc(e.message)}</div>`; }
 }
 
-async function loadEvents() {
+let adminTimer = null, seenRegs = 0;
+async function loadAdmin() {
+  if (!session || session.user.role !== 'admin') { location.hash = '#signin'; return; }
   try {
-    events = await api('/events');
-    setStatus(true);
-    $('eventGrid').innerHTML = events.length ? events.map(e => {
-      const full = e.registered >= e.seats;
-      const date = new Date(e.date + 'T00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
-      return `<article class="card"><h3>${esc(e.title)}</h3><p class="meta">${esc(date)} · ${esc(e.place)}</p>
-        <div class="bar"><i style="width:${Math.min(100, e.registered / e.seats * 100)}%"></i></div>
-        <p class="meta">${e.registered} of ${e.seats} seats taken</p>
-        <button class="btn" data-id="${e.id}" ${full ? 'disabled' : ''}>${full ? 'Event full' : 'Register'}</button></article>`;
-    }).join('') : '<p class="empty">No events yet. Create one in the Admin tab.</p>';
+    const [regs, evs] = await Promise.all([api('/registrations'), api('/events')]);
+    const seats = evs.reduce((s, e) => s + e.seats, 0), taken = evs.reduce((s, e) => s + e.registered, 0);
+    $('stats').innerHTML = `<div><b>${regs.length}</b>registrations</div><div><b>${evs.length}</b>events</div><div><b>${taken}/${seats}</b>seats taken</div><div><b>${new Set(regs.map(r => r.studentId)).size}</b>students</div>`;
+    const sel = $('regFilter'), cur = sel.value;
+    sel.innerHTML = '<option value="">All events</option>' + evs.map(e => `<option value="${e.id}">${esc(e.title)}</option>`).join(''); sel.value = cur;
+    const rows = regs.filter(r => !cur || r.eventId == cur).slice().reverse();
+    $('regRows').innerHTML = rows.length ? rows.map(r => `<tr class="${r.id > seenRegs && seenRegs ? 'new' : ''}"><td>CC-${String(r.id).padStart(5,'0')}</td><td>${esc(r.event)}</td><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.studentId)}</td><td>${new Date(r.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')
+      : '<tr><td colspan="6" class="empty">No registrations yet. They appear here the moment a student registers.</td></tr>';
+    seenRegs = Math.max(seenRegs, ...regs.map(r => r.id), 0);
+    $('liveNote').textContent = 'Live · refreshes every 5 seconds';
+  } catch (e) { $('liveNote').textContent = 'Can’t reach the server right now'; }
+}
+$('regFilter').addEventListener('change', loadAdmin);
+$('catSelect').innerHTML = Object.keys(LINES).map(c => `<option>${c}</option>`).join('');
+$('eventForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = Object.fromEntries(new FormData(ev.target)), err = ev.target.querySelector('.err');
+  if (!f.title.trim() || !f.date || !f.place.trim()) { err.style.color = ''; err.textContent = 'Title, date and place are required.'; return; }
+  try {
+    const d = await api('/events', f);
+    err.style.color = 'var(--ok)'; err.textContent = 'Published: ' + d.event.title;
+    ev.target.reset(); loadAdmin(); load();
+  } catch (e) { err.style.color = ''; err.textContent = e.message; }
+});
+
+async function load() {
+  try {
+    events = (await api('/events')).sort((a, b) => (a.date + (a.start||'')).localeCompare(b.date + (b.start||'')));
+    render();
   } catch (err) {
-    setStatus(false);
-    $('eventGrid').innerHTML = '<p class="empty">Could not reach the EC2 backend. Check that the instance is running, port 3000 is open in the security group, and this page uses http://.</p>';
+    $('next').classList.remove('loading');
+    $('next').querySelector('.body').innerHTML = '<p>Events are unavailable right now.</p>';
+    $('route').innerHTML = `<div class="note"><b>We can't load events right now.</b>Please check your connection and try again in a minute.<br><button class="btn quiet" onclick="load()">Try again</button></div>`;
   }
 }
 
-async function loadRegs() {
-  try {
-    const regs = await api('/registrations');
-    $('regRows').innerHTML = regs.length ? regs.map(r => `<tr><td>${r.id}</td><td>${esc(r.event)}</td><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.studentId)}</td><td>${new Date(r.at).toLocaleString('en-GB')}</td></tr>`).join('')
-      : '<tr><td colspan="6" class="empty">No registrations yet.</td></tr>';
-  } catch (err) { $('regRows').innerHTML = '<tr><td colspan="6" class="empty">Could not reach the EC2 backend.</td></tr>'; }
+function render() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const upcoming = events.filter(e => day(e.date) >= today);
+  const left = e => Math.max(0, e.seats - e.registered);
+
+  // Counts
+  const cats = new Set(upcoming.map(e => e.category));
+  $('counts').innerHTML = `<div><b>${upcoming.length}</b>upcoming events</div><div><b>${upcoming.reduce((s,e)=>s+left(e),0)}</b>seats open</div><div><b>${cats.size}</b>categories</div>`;
+
+  // Next stop
+  const nx = upcoming.find(e => left(e) > 0);
+  const sign = $('next'); sign.classList.remove('loading');
+  if (nx) {
+    $('nextDate').textContent = fmt(nx.date, {weekday:'short', day:'numeric', month:'short'});
+    sign.querySelector('.body').innerHTML = `${badge(nx.category)}<h3>${esc(nx.title)}</h3>
+      <div class="facts"><span>${icon('cal')}${esc(fmt(nx.date,{weekday:'long',day:'numeric',month:'long'}))}</span><span>${icon('clock')}${esc(timeOf(nx))}</span>
+      <span>${icon('pin')}${esc(nx.place)}</span><span>${icon('host')}${esc(nx.host||'')}</span></div>
+      <div class="act"><span class="seats" style="--c:var(${line(nx.category).c})"><span><b>${left(nx)}</b> of ${nx.seats} seats left</span></span><a class="btn" href="#stop-${nx.id}" data-open="${nx.id}">Save my seat</a></div>`;
+  } else { $('nextDate').textContent = ''; sign.querySelector('.body').innerHTML = '<p>No upcoming events with free seats. Check back soon.</p>'; }
+
+  // Line filters
+  const all = ['All', ...Object.keys(LINES).filter(c => cats.has(c)), ...[...cats].filter(c => !LINES[c])];
+  $('lines').innerHTML = all.map(c => c === 'All' ? `<button class="all" aria-pressed="${filter==='All'}" data-f="All">All lines</button>`
+    : `<button aria-pressed="${filter===c}" data-f="${esc(c)}" style="--c:var(${line(c).c})"><i class="${line(c).dark?'dk':''}">${line(c).code}</i>${esc(c)}</button>`).join('');
+
+  // Route
+  const q = query.toLowerCase();
+  const shown = upcoming.filter(e => (filter === 'All' || e.category === filter) && (!q || [e.title,e.place,e.host,e.category].join(' ').toLowerCase().includes(q)));
+  if (!shown.length) {
+    $('route').innerHTML = `<div class="note"><b>No events match.</b>${filter!=='All' ? 'Nothing on the ' + esc(filter) + ' line' : 'Nothing found'}${q ? ' for “' + esc(query) + '”' : ''} right now.<br><button class="btn quiet" onclick="filter='All';query='';$('q').value='';render()">Show all events</button></div>`;
+    return;
+  }
+  let html = '', month = '';
+  for (const e of shown) {
+    const m = fmt(e.date, {month:'long', year:'numeric'});
+    if (m !== month) { html += `<div class="month"><h2>${esc(m)}</h2></div>`; month = m; }
+    const l = line(e.category), n = left(e), full = n === 0, low = !full && n <= Math.max(5, e.seats * .15);
+    html += `<article class="stop${full?' full':''}" id="stop-${e.id}" style="--c:var(${l.c})">
+      <div class="when"><span>${esc(fmt(e.date,{weekday:'short'}))}</span><b>${fmt(e.date,{day:'numeric'})}</b></div>
+      <div class="rail"><span class="st"></span></div>
+      <div class="card">${badge(e.category)}<h3>${esc(e.title)}</h3>
+        <div class="meta"><span>${icon('clock')}${esc(timeOf(e))}</span><span>${icon('pin')}${esc(e.place)}</span>${e.host?`<span>${icon('host')}${esc(e.host)}</span>`:''}</div>
+        ${e.description ? `<p class="desc">${esc(e.description)}</p>` : ''}
+        <div class="foot"><div class="seats${low?' low':''}"><span class="gauge" aria-hidden="true"><i style="width:${Math.min(100, e.registered/e.seats*100)}%"></i></span><span>${full ? '<b>Fully booked</b>' : `<b>${n}</b> of ${e.seats} seats left`}</span></div>
+        ${tickets[e.id] ? '' : `<button class="btn${open==e.id?' quiet':''}" data-open="${e.id}" ${full?'disabled':''} aria-expanded="${open==e.id}">${full ? 'Fully booked' : open==e.id ? 'Close' : 'Register'}</button>`}</div>
+        ${open == e.id && !tickets[e.id] ? formHtml(e) : ''}
+        ${tickets[e.id] ? ticketHtml(e, tickets[e.id]) : ''}
+      </div></article>`;
+  }
+  $('route').innerHTML = html;
+  if (!$('route').classList.contains('drawn')) setTimeout(() => $('route').classList.add('drawn'), 1100);
 }
 
-document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['events', 'admin', 'cloud'].forEach(id => $(id).hidden = id !== b.dataset.tab);
-  if (b.dataset.tab === 'events') loadEvents();
-  if (b.dataset.tab === 'admin') loadRegs();
-}));
+const formHtml = e => `<div class="reg"><form data-id="${e.id}" novalidate>
+  <label>Full name<input name="name" required maxlength="80" autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+  <label>Student ID<input name="studentId" required maxlength="30" inputmode="numeric"></label>
+  <div class="row"><button class="btn">Confirm registration</button><span class="err" role="alert"></span></div>
+  <small>We only use these details to check you in at ${esc(e.place)}.</small></form></div>`;
 
-$('eventGrid').addEventListener('click', e => {
-  const id = e.target.dataset && e.target.dataset.id; if (!id) return;
-  const ev = events.find(x => x.id == id);
-  $('regForm').reset(); $('regMsg').textContent = ''; $('regMsg').className = 'msg'; $('regSubmit').disabled = false;
-  $('regForm').eventId.value = id; $('regTitle').textContent = 'Register: ' + ev.title; $('regMeta').textContent = ev.date + ' · ' + ev.place;
-  $('regDialog').showModal();
+const ticketHtml = (e, t) => `<div class="ticket" role="status"><div class="main"><strong>${icon('check')}You're registered</strong>
+  <p>${esc(t.name)} · Student ID ${esc(t.studentId)}<br>${esc(fmt(e.date,{weekday:'long',day:'numeric',month:'long'}))}${e.start?' at '+esc(e.start):''} · ${esc(e.place)}</p></div>
+  <div class="stub"><span>Reference</span><b>CC-${String(t.id).padStart(5,'0')}</b></div></div>`;
+
+document.addEventListener('click', ev => {
+  const o = ev.target.closest('[data-open]');
+  if (o) {
+    const id = o.dataset.open, fromSign = o.closest('.sign');
+    if (fromSign) { filter = 'All'; query = ''; $('q').value = ''; open = id; }
+    else open = open == id ? null : id;
+    render();
+    if (open && session && session.user.role === 'student') { const fm = $('stop-' + id).querySelector('.reg form'); const v = (n, x) => fm.querySelector(`[name=${n}]`).value = x; v('name', session.user.name); v('email', session.user.email); v('studentId', localStorage.getItem('cc-sid') || ''); }
+    if (open) { const s = $('stop-' + id); if (fromSign) { ev.preventDefault(); s.scrollIntoView({behavior:'smooth', block:'center'}); } setTimeout(() => ([...s.querySelectorAll('.reg input')].find(i => !i.value) || s.querySelector('.reg button'))?.focus({preventScroll:true}), fromSign ? 500 : 0); }
+    return;
+  }
+  const f = ev.target.closest('[data-f]');
+  if (f) { filter = f.dataset.f; open = null; render(); }
 });
-$('regCancel').addEventListener('click', () => $('regDialog').close());
-$('regForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  $('regSubmit').disabled = true; $('regMsg').className = 'msg'; $('regMsg').textContent = 'Sending to EC2…';
+$('q').addEventListener('input', e => { query = e.target.value.trim(); render(); });
+
+document.addEventListener('submit', async ev => {
+  const form = ev.target.closest('.reg form'); if (!form) return;
+  ev.preventDefault();
+  const err = form.querySelector('.err'), btn = form.querySelector('button');
+  const f = Object.fromEntries(new FormData(form));
+  if (!f.name.trim() || !f.studentId.trim()) { err.textContent = 'Please fill in your name and student ID.'; return; }
+  if (!/^\S+@\S+\.\S+$/.test(f.email)) { err.textContent = 'That email doesn’t look right. Check it and try again.'; return; }
+  btn.disabled = true; btn.textContent = 'Saving your seat…'; err.textContent = '';
   try {
-    const data = await api('/register', f);
-    $('regMsg').className = 'msg ok'; $('regMsg').textContent = data.message + '. See you there!';
-    loadEvents(); setTimeout(() => $('regDialog').close(), 1400);
-  } catch (err) { $('regMsg').className = 'msg bad'; $('regMsg').textContent = err.message === 'Failed to fetch' ? 'Could not reach the EC2 backend.' : err.message; $('regSubmit').disabled = false; }
+    const data = await api('/register', { ...f, eventId: Number(form.dataset.id) });
+    tickets[form.dataset.id] = data.registration; open = null;
+    if (session && session.user.role === 'student') localStorage.setItem('cc-sid', f.studentId.trim());
+    events = (await api('/events')).sort((a, b) => (a.date + (a.start||'')).localeCompare(b.date + (b.start||'')));
+    render();
+  } catch (e) {
+    err.textContent = e.message === 'Failed to fetch' ? 'We couldn’t reach the server. Check your connection and try again.' : e.message;
+    btn.disabled = false; btn.textContent = 'Confirm registration';
+  }
 });
 
-$('eventForm').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  try {
-    const data = await api('/events', f);
-    $('eventMsg').className = 'msg ok'; $('eventMsg').textContent = data.message + ': ' + data.event.title;
-    e.target.reset(); loadEvents();
-  } catch (err) { $('eventMsg').className = 'msg bad'; $('eventMsg').textContent = err.message === 'Failed to fetch' ? 'Could not reach the EC2 backend.' : err.message; }
-});
-
-// The brief's verification step: fetch the root endpoint and show the raw JSON.
+// System status: the brief's verification step (fetch the API root and show the raw JSON).
+async function health() {
+  const h = $('health');
+  try { const r = await fetch(API); const d = await r.json(); h.className = 'health up'; $('healthText').textContent = 'All systems operational'; return d; }
+  catch (e) { h.className = 'health down'; $('healthText').textContent = 'API unreachable'; throw e; }
+}
 $('testBtn').addEventListener('click', async () => {
-  $('output').textContent = 'Connecting to EC2...';
-  try {
-    const response = await fetch(API);
-    const data = await response.json();
-    $('output').textContent = JSON.stringify(data, null, 2); setStatus(true);
-  } catch (err) {
-    $('output').textContent = 'Error: Check EC2 Security Group Port 3000 or HTTP URL.'; setStatus(false);
-  }
+  $('output').textContent = 'Connecting to EC2…';
+  try { $('output').textContent = JSON.stringify(await health(), null, 2); }
+  catch (e) { $('output').textContent = 'Error: Check EC2 Security Group Port 3000 or HTTP URL.'; }
 });
 
-loadEvents();
+const VIEWS = { '#status':'System status', '#signin':'Sign in', '#me':'My registrations', '#admin':'Admin' };
+function route() {
+  const h = VIEWS[location.hash] ? location.hash : '';
+  $('home').hidden = !!h;
+  for (const k in VIEWS) $(k.slice(1)).hidden = k !== h;
+  document.title = h ? VIEWS[h] + ' · CampusConnect' : 'CampusConnect · Events at ESLSCA';
+  clearInterval(adminTimer);
+  if (h) window.scrollTo(0, 0);
+  if (h === '#status') health().catch(() => {});
+  if (h === '#signin' && session) location.hash = session.user.role === 'admin' ? '#admin' : '#me';
+  if (h === '#signin') setTimeout(() => $('loginForm').login.focus(), 0);
+  if (h === '#me') loadMine();
+  if (h === '#admin') { seenRegs = 0; loadAdmin(); adminTimer = setInterval(loadAdmin, 5000); }
+}
+window.addEventListener('hashchange', route);
+paintWho(); route(); load();
 </script>
 </body>
 </html>
