@@ -41,20 +41,29 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .top nav a:hover{color:#fff;background:var(--navy-2)}
 
 /* Intro */
-.intro{padding:52px 0 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:48px;align-items:start}
+.intro{padding:48px 0 40px;display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:56px;align-items:center}
 h1{font-size:clamp(36px,4.6vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
 .lede{font-size:19px;color:var(--ink-2);max-width:46ch;margin-top:18px}
-.counts{display:flex;gap:28px;margin-top:28px;color:var(--ink-2);font-size:15px}
-.counts b{display:block;font-size:30px;line-height:1;color:var(--ink);font-weight:800;margin-bottom:4px}
+.term{list-style:none;display:flex;position:relative;max-width:520px;margin-top:14px}
+.term::before{content:"";position:absolute;left:9px;right:9px;top:7px;height:4px;background:var(--navy)}
+.term li{flex:1;position:relative;padding-top:28px}
+.term li::before{content:"";position:absolute;left:0;top:-2px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--navy)}
+.term li:first-child::before{border-color:var(--sign);background:var(--navy)}
+.term li:last-child{flex:none}
+.term b{display:block;font-size:15px;font-weight:800}.term span{font-size:14px;color:var(--ink-2)}
+.term-k{margin-top:30px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 
 /* Next-stop station sign */
-.sign{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);box-shadow:0 1px 2px rgba(14,34,56,.06),0 12px 32px -12px rgba(14,34,56,.18);overflow:hidden}
+.sign{background:var(--navy);color:#fff;border-radius:2px;overflow:hidden}
+.sign .badge{color:#C9D5E2}.sign .facts{color:#DCE4EC}.sign .seats{color:#C9D5E2}.sign .seats b{color:#fff}
+.sign .btn{background:var(--sign);color:var(--navy)}.sign .btn:hover{background:#FFD45C}
+.sign .ghost{background:linear-gradient(90deg,#1B3B60,#24476F,#1B3B60);background-size:200% 100%}
 .sign h2{background:var(--sign);color:var(--navy);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:9px 20px;display:flex;justify-content:space-between}
 .sign .body{padding:22px 22px 22px}
 .sign h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:10px 0 14px;text-wrap:balance}
-.sign .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15px;color:var(--ink-2)}
+.sign .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-size:15px}
 .sign .facts span{display:flex;gap:8px;align-items:center}
-.sign .act{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid var(--rule-2)}
+.sign .act{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid #2A4566}
 .sign.loading .body{min-height:226px}
 
 /* Line badges */
@@ -99,8 +108,9 @@ h1{font-size:clamp(36px,4.6vw,58px);line-height:1.02;font-weight:800;letter-spac
 .stop:first-of-type .rail::before{top:30px}
 .rail .st{position:relative;margin-top:24px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--c);box-shadow:0 0 0 3px var(--ground)}
 .stop.full .rail .st{border-color:#AAB3BB;background:var(--ground)}
-.card{margin:10px 0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:18px 22px 20px;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
-.stop:hover .card{border-color:#B9C3BE;box-shadow:0 8px 24px -14px rgba(14,34,56,.25)}
+.card{margin:10px 0;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--c);border-radius:2px;padding:18px 22px 20px;transition:border-color .2s var(--ease)}
+.stop:hover .card{border-color:#AEB8B3;border-left-color:var(--c)}
+.rail .st{transition:transform .2s var(--ease)}.stop:hover .rail .st{transform:scale(1.18)}
 .card h3{font-size:21px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:10px 0 6px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14.5px;color:var(--ink-2)}
 .meta span{display:inline-flex;gap:7px;align-items:center}
@@ -191,9 +201,8 @@ label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink-2)}
 .admin-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
 .live{font-size:13.5px;font-weight:700;color:var(--ok);display:inline-flex;align-items:center;gap:8px}
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:26px 0}
-.stats div{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:16px 18px;color:var(--ink-2);font-size:14px}
-.stats b{display:block;font-size:30px;line-height:1.1;color:var(--ink);font-weight:800}
+.stats{display:flex;flex-wrap:wrap;gap:8px 32px;margin:22px 0 24px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink-2)}
+.stats b{color:var(--ink);font-weight:800;font-size:17px;margin-right:6px}
 .panel{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r);padding:22px;margin-bottom:20px}
 .panel h2{font-size:20px;font-weight:800}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
@@ -209,7 +218,7 @@ td.empty{color:var(--ink-3);white-space:normal;padding:22px 10px}
 @keyframes flash{from{background:#FFF1C2}to{background:transparent}}
 .btn,.who .link,.seats span{white-space:nowrap}
 @media (max-width:640px){
-  .stats{grid-template-columns:1fr 1fr}.grid-form{grid-template-columns:1fr 1fr}
+  .grid-form{grid-template-columns:1fr 1fr}
   .who .name,.top nav{display:none}
   .top .wrap{gap:12px}.who{margin-left:auto;gap:2px}.who .link{padding:8px 8px;font-size:14px}
   .brand b{font-size:19px}
@@ -230,7 +239,7 @@ footer p.fine{flex-basis:100%;font-size:13px;color:#8FA2B6}
 @keyframes shimmer{to{background-position:-200% 0}}
 
 @media (max-width:900px){
-  .intro{grid-template-columns:1fr;gap:32px;padding-top:36px}
+  .intro{grid-template-columns:1fr;gap:28px;padding-top:24px}
   .search{width:180px}
 }
 @media (max-width:640px){
@@ -238,6 +247,10 @@ footer p.fine{flex-basis:100%;font-size:13px;color:#8FA2B6}
   .brand small{display:none}
   .bar .wrap{flex-wrap:wrap}
   .search{width:100%;order:-1}
+  .lines{flex-wrap:wrap}
+  .intro .lede,.term-k,.term{display:none}
+  .intro h1{font-size:34px}
+  .intro{gap:22px;padding-bottom:24px}
   .month,.stop{grid-template-columns:52px 28px minmax(0,1fr)}
   .stop .when{padding-right:8px}
   .stop .when b{font-size:26px}
@@ -251,7 +264,7 @@ footer p.fine{flex-basis:100%;font-size:13px;color:#8FA2B6}
   .steps li,.arch div{padding-left:42px;padding-right:0}
   .steps li::before,.arch div::before{position:absolute;left:0;top:0}
   .ticket{grid-template-columns:1fr}.ticket .stub{border-left:0;border-top:2px dashed #3C5878}
-  .sign .facts{grid-template-columns:1fr}
+  .sign .facts{gap:8px 12px;font-size:14px}.sign .body{padding:18px}.sign h3{margin:8px 0 12px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -278,12 +291,14 @@ footer p.fine{flex-basis:100%;font-size:13px;color:#8FA2B6}
 <div id="app">
 <main id="home">
   <section class="wrap intro">
+
+    <article class="sign loading" id="next" aria-label="Next event"><h2><span>Next stop</span><span id="nextDate"></span></h2><div class="body"><div class="ghost" style="width:40%"></div><div class="ghost" style="width:80%;height:28px"></div><div class="ghost" style="width:65%"></div><div class="ghost" style="width:55%"></div></div></article>
     <div>
       <h1>Every campus event, on one line.</h1>
       <p class="lede">Career fairs, workshops, matches and nights out at ESLSCA. Pick a stop, register with your student ID and your seat is saved.</p>
-      <div class="counts" id="counts" aria-live="polite"></div>
+      <p class="term-k">This term</p>
+      <ol class="term" id="term" aria-label="Events by month"></ol>
     </div>
-    <article class="sign loading" id="next" aria-label="Next event"><h2><span>Next stop</span><span id="nextDate"></span></h2><div class="body"><div class="ghost" style="width:40%"></div><div class="ghost" style="width:80%;height:28px"></div><div class="ghost" style="width:65%"></div><div class="ghost" style="width:55%"></div></div></article>
   </section>
 
   <div class="bar" id="events"><div class="wrap">
@@ -484,9 +499,10 @@ function render() {
   const upcoming = events.filter(e => day(e.date) >= today);
   const left = e => Math.max(0, e.seats - e.registered);
 
-  // Counts
-  const cats = new Set(upcoming.map(e => e.category));
-  $('counts').innerHTML = `<div><b>${upcoming.length}</b>upcoming events</div><div><b>${upcoming.reduce((s,e)=>s+left(e),0)}</b>seats open</div><div><b>${cats.size}</b>categories</div>`;
+  // This term: one station per month
+  const cats = new Set(upcoming.map(e => e.category)), byMonth = {};
+  upcoming.forEach(e => { const m = fmt(e.date, {month:'long'}); byMonth[m] = (byMonth[m] || 0) + 1; });
+  $('term').innerHTML = Object.entries(byMonth).map(([m, n]) => `<li><b>${esc(m)}</b><span>${n} ${n === 1 ? 'stop' : 'stops'}</span></li>`).join('');
 
   // Next stop
   const nx = upcoming.find(e => left(e) > 0);
