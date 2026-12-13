@@ -1,6 +1,6 @@
 # HANDOFF – read this first (for Mohab and Mohab's Claude)
 
-> **Status 2026-12-13: DEPLOYED on Mohab's AWS account (eu-north-1).** Live site: http://eslsca-cloud-group1-2026.s3-website.eu-north-1.amazonaws.com · API: http://56.228.35.64:3000. The site was redesigned and has demo logins (student + admin panel). The API runs on EC2 as the systemd service `campusconnect` (log: `~/app/app.log`). Screenshots, demo accounts, a live-proof demo script and the requirements checklist are in [`screenshots/README.md`](screenshots/README.md). Still to do: the 6-slide deck, the 1–2 min recording, and terminating everything after grading. Sections 3–4 below describe the original plan.
+> **Status 2026-12-13: DEPLOYED on Mohab's AWS account (eu-north-1).** Live site: http://eslsca-cloud-group1-2026.s3-website.eu-north-1.amazonaws.com · API: http://16.171.159.24:3000. The site was redesigned and has demo logins (student + admin panel). The API runs on EC2 as the systemd service `campusconnect` (log: `~/app/app.log`). Screenshots, demo accounts, a live-proof demo script and the requirements checklist are in [`screenshots/README.md`](screenshots/README.md). Still to do: the 6-slide deck, the 1–2 min recording, and terminating everything after grading. Sections 3–4 below describe the original plan.
 
 Vincent started this project with Claude on his laptop and is handing it over to you so you can finish it on **your** AWS account. This file covers what happened, what is done, what is left, and how to do each step by hand.
 

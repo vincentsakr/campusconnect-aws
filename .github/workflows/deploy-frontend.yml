@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  EC2_API: http://56.228.35.64:3000   # change this if the EC2 public IP changes
+  EC2_API: http://16.171.159.24:3000   # change this if the EC2 public IP changes
   BUCKET: eslsca-cloud-group1-2026
 
 jobs:

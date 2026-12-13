@@ -3,7 +3,7 @@
 Group 1 · ESLSCA AWS Cloud Project · Region **Europe (Stockholm) eu-north-1**
 
 - **Live website (S3):** http://eslsca-cloud-group1-2026.s3-website.eu-north-1.amazonaws.com (must be `http://`, not https)
-- **Backend API (EC2):** http://56.228.35.64:3000
+- **Backend API (EC2):** http://16.171.159.24:3000
 
 ## Changing the website design
 
@@ -11,23 +11,43 @@ Edits go live automatically. Edit `frontend/index.src.html`, run `powershell -Fi
 
 ## The screenshots, in the order we deployed
 
-| # | File | What it shows | Brief step |
-|---|---|---|---|
-| 01 | `01-ec2-instance-running-t3micro.jpg` | EC2 instance **Group1-Backend**, **Running**, t3.micro, public IP 56.228.35.64 | Step 2 |
-| 02 | `02-security-group-inbound-rules-22-80-3000.jpg` | Security group inbound rules: SSH 22, HTTP 80, Custom TCP 3000, all from 0.0.0.0/0 | Step 2 |
-| 03 | `03-ec2-instance-connect-download-and-start-backend.jpg` | EC2 Instance Connect terminal: Node.js installed, `server.js` downloaded, API answers "Backend Connected Successfully!" | Step 3 |
-| 04 | `04-ec2-backend-running-as-service.jpg` | The API set up as a service so it keeps running when the terminal closes and after a reboot | Step 3 (improvement) |
-| 05 | `05-s3-bucket-index-html-uploaded.jpg` | S3 bucket **eslsca-cloud-group1-2026** with `index.html` uploaded | Step 4 |
-| 06 | `06-s3-public-access-off-and-bucket-policy.jpg` | Block all public access **Off** + the PublicReadGetObject **bucket policy** | Step 4 |
-| 07 | `07-s3-static-website-hosting-enabled.jpg` | Static website hosting **Enabled**, bucket website endpoint | Step 4 |
-| 08 | `08-live-app-home-from-s3.png` | The live website loaded from S3, showing events fetched from EC2 | Step 5 |
-| 09 | `09-live-app-registration-confirmed.png` | A (demo) student registers; seat count drops 30 → 29, reference CC-00001 | Step 5 |
-| 10 | `10-proof-registration-arrives-on-ec2-log.jpg` | **Proof:** that registration appears instantly in the server log on EC2, inside the AWS console | Step 5 |
-| 11 | `11-live-app-test-backend-connection-json.png` | System status page → **Test Backend Connection** → live JSON from EC2 (the instructor check) | Step 5 |
-| 12 | `12-live-app-on-phone.png` | The same live site on a phone screen | – |
-| 13 | `13-cloudshell-summary-of-all-resources.jpg` | One CloudShell summary of everything: instance, open ports, website config, uploaded file | – |
+| # | File | What it shows |
+|---|---|---|
+| 01 | `01-ec2-open-instances-launch.jpg` | EC2 → Instances → click **Launch instances** |
+| 02 | `02-ec2-name-and-amazon-linux.jpg` | Name **Group1-Backend**, pick **Amazon Linux 2023** (free tier) |
+| 03 | `03-ec2-t3micro-and-no-key-pair.jpg` | **t3.micro**, **Proceed without a key pair** |
+| 04 | `04-ec2-network-settings-edit.jpg` | Network settings → **Edit** |
+| 05 | `05-ec2-security-group-name-and-ssh.jpg` | Create security group **Group1-Backend-SG**, rule 1 SSH 22 from Anywhere |
+| 06 | `06-ec2-rule-port-3000.jpg` | Rule 2: Custom TCP **3000** from Anywhere |
+| 07 | `07-ec2-all-three-rules-then-launch.jpg` | Rule 3: HTTP 80 from Anywhere → **Launch instance** |
+| 08 | `08-ec2-launch-success.jpg` | Launch success → View all instances |
+| 09 | `09-ec2-instance-running-new-ip.jpg` | **Running**, t3.micro, public IP **16.171.159.24** |
+| 10 | `10-ec2-select-and-connect.jpg` | Tick the instance → **Connect** |
+| 11 | `11-ec2-instance-connect.jpg` | **EC2 Instance Connect**, user ec2-user → Connect |
+| 12 | `12-ec2-terminal-install-and-start-backend.jpg` | The only typed step: install Node.js, download `server.js`, run it as a service, "Backend Connected Successfully!" |
+| 13 | `13-s3-create-bucket.jpg` | S3 → **Create bucket** |
+| 14 | `14-s3-bucket-name-and-region.jpg` | Region Stockholm (same as EC2), General purpose, name **eslsca-cloud-group1-2026** |
+| 15 | `15-s3-unblock-public-access.jpg` | Untick **Block all public access** + acknowledge |
+| 16 | `16-s3-click-create-bucket.jpg` | Defaults → **Create bucket** |
+| 17 | `17-s3-bucket-created-upload.jpg` | Bucket created → **Upload** |
+| 18 | `18-s3-add-index-html-and-upload.jpg` | Add files → `index.html` → Upload |
+| 19 | `19-s3-upload-succeeded.jpg` | Upload succeeded |
+| 20 | `20-s3-permissions-bucket-policy-edit.jpg` | Permissions → Bucket policy → **Edit** |
+| 21 | `21-s3-paste-public-read-policy.jpg` | Paste the **PublicReadGetObject** policy (`/*`) → Save |
+| 22 | `22-s3-policy-saved.jpg` | Policy saved, public access Off |
+| 23 | `23-s3-properties-static-hosting-edit.jpg` | Properties → Static website hosting → **Edit** |
+| 24 | `24-s3-enable-hosting-index.jpg` | **Enable**, host a static website, index document `index.html` |
+| 25 | `25-s3-save-hosting.jpg` | Save changes |
+| 26 | `26-s3-website-endpoint.jpg` | Hosting Enabled + the **website link** |
+| 27 | `27-live-site-home-from-s3.jpg` | The live site from S3, events loaded from EC2 |
+| 28 | `28-live-site-registration-confirmed.jpg` | A test registration: reference CC-00001, seats 30 → 29 |
+| 29 | `29-proof-registration-arrives-on-ec2.jpg` | **Proof:** the registration appears in the EC2 server log |
+| 30 | `30-test-backend-connection.jpg` | System status → **Test Backend Connection** → live JSON (the instructor check) |
+| 31 | `31-live-site-on-phone.png` | The same site on a phone screen |
 
-**For slide 4** (required: S3 bucket policy, EC2 running instance, security group rules, live app UI) use **06, 01, 02, 08**. Screenshot 10 is a great extra.
+Every console screenshot has **red numbered boxes** marking where we clicked and what for. Everything was done by clicking in the AWS console except step 12 (commands typed inside the server, which has no buttons). The marks are drawn by `guide-src/mark.ps1` from `guide-src/marks.txt`. The PDF `How-we-put-it-on-the-cloud.pdf` explains each one (source: `guide-src/guide.html`).
+
+**For slide 4** (required: S3 bucket policy, EC2 running instance, security group rules, live app UI) use **22, 09, 07, 27**. Screenshot 29 is a great extra.
 
 ## Demo accounts
 
@@ -60,7 +80,7 @@ Registrations are also saved on the EC2 server in `~/app/data.json` (`cat ~/app/
 - [x] S3 bucket `eslsca-cloud-group1-2026`, Block all public access off
 - [x] EC2 and S3 in the **same region** (eu-north-1)
 - [x] Site opened over `http://`; **Test Backend Connection** shows the live JSON
-- [x] Implementation screenshots (this folder)
+- [x] Implementation screenshots (this folder), done by clicking in the console with every click marked
 - [ ] 6-slide PowerPoint
 - [ ] 1–2 minute screen recording for slide 6 (record steps 2, 4 and 6 above)
 - [ ] After grading: **terminate** the EC2 instance and **delete** the bucket (free-tier rule)

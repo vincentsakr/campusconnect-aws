@@ -1,0 +1,30 @@
+﻿mcp-claude-in-chrome-blob-1797199657074-topfbd.jpg|01-ec2-open-instances-launch.jpg|1266,88,118,24,1,Click Launch instances
+mcp-claude-in-chrome-blob-1797199682545-667bvo.jpg|02-ec2-name-and-amazon-linux.jpg|38,212,582,26,1,Type the name Group1-Backend;42,456,78,107,2,Pick Amazon Linux;38,601,883,52,3,Amazon Linux 2023 (Free tier)
+mcp-claude-in-chrome-blob-1797199693043-rq5pse.jpg|03-ec2-t3micro-and-no-key-pair.jpg|38,520,650,67,1,Instance type t3.micro (Free tier);38,711,582,24,2,Proceed without a key pair
+mcp-claude-in-chrome-blob-1797199701496-7mfrxt.jpg|04-ec2-network-settings-edit.jpg|879,455,42,23,1,Click Edit to set up the firewall
+mcp-claude-in-chrome-blob-1797199734168-2o6kxr.jpg|05-ec2-security-group-name-and-ssh.jpg|38,331,286,28,1,Create security group;38,398,582,24,2,Name it Group1-Backend-SG;38,610,882,24,3,Rule 1: SSH port 22 from Anywhere;38,739,147,24,4,Add security group rule
+mcp-claude-in-chrome-blob-1797199754554-av25ln.jpg|06-ec2-rule-port-3000.jpg|38,543,282,25,1,Type: Custom TCP;638,543,282,25,2,Port 3000 (our app);38,606,282,25,3,Source: Anywhere
+mcp-claude-in-chrome-blob-1797199783084-8aex4f.jpg|07-ec2-all-three-rules-then-launch.jpg|38,230,250,22,1,Rule 2 = port 3000 (set before);38,477,282,25,2,Rule 3: HTTP port 80;38,540,282,25,3,Source: Anywhere;1280,437,110,25,4,Click Launch instance
+mcp-claude-in-chrome-blob-1797199800115-6plzpd.jpg|08-ec2-launch-success.jpg|20,104,1400,52,1,Success: the server is launching;1304,728,116,25,2,View all instances
+mcp-claude-in-chrome-blob-1797199833066-gmzv5l.jpg|09-ec2-instance-running-new-ip.jpg|560,230,128,22,1,Running;697,230,110,22,2,t3.micro;1270,230,100,22,3,Public IP (the API address)
+mcp-claude-in-chrome-blob-1797199844489-4gk11i.jpg|10-ec2-select-and-connect.jpg|234,232,18,18,1,Tick the instance;950,87,84,25,2,Click Connect
+mcp-claude-in-chrome-blob-1797199861146-jm4r62.jpg|11-ec2-instance-connect.jpg|28,357,343,97,1,EC2 Instance Connect;46,621,346,24,2,User: ec2-user;1368,737,66,25,3,Click Connect
+mcp-claude-in-chrome-blob-1797199947261-nk60mm.jpg|12-ec2-terminal-install-and-start-backend.jpg|0,229,555,16,1,Install Node.js;488,334,600,16,2,Download server.js from GitHub;0,379,1440,61,3,Run it as a service (stays on);0,469,455,121,4,It answers: Backend Connected Successfully!
+mcp-claude-in-chrome-blob-1797199977966-079fdz.jpg|13-s3-create-bucket.jpg|914,184,96,25,1,Click Create bucket
+mcp-claude-in-chrome-blob-1797199994540-fbe5p9.jpg|14-s3-bucket-name-and-region.jpg|45,222,165,18,1,Region: Stockholm (same as EC2);45,272,670,60,2,General purpose;45,477,895,25,3,Bucket name: eslsca-cloud-group1-2026
+mcp-claude-in-chrome-blob-1797200013114-awr99w.jpg|15-s3-unblock-public-access.jpg|42,430,150,18,1,Untick Block all public access;80,695,590,18,2,Tick I acknowledge
+mcp-claude-in-chrome-blob-1797200019877-ld88y1.jpg|16-s3-click-create-bucket.jpg|1317,750,96,25,1,Leave the rest default - click Create bucket
+mcp-claude-in-chrome-blob-1797200029761-0dzeng.jpg|17-s3-bucket-created-upload.jpg|28,86,1386,32,1,Bucket created;1320,229,76,25,2,Click Upload
+mcp-claude-in-chrome-blob-1797200053932-mda939.jpg|18-s3-add-index-html-and-upload.jpg|1244,245,67,25,1,Add files: pick index.html;45,357,1350,22,2,index.html added (the website);1354,684,59,25,3,Click Upload
+mcp-claude-in-chrome-blob-1797200065368-ecb9ll.jpg|19-s3-upload-succeeded.jpg|28,86,1386,48,1,Upload succeeded;955,508,120,22,2,index.html Succeeded;1362,148,51,25,3,Close
+mcp-claude-in-chrome-blob-1797200088973-1aqrm1.jpg|20-s3-permissions-bucket-policy-edit.jpg|45,88,110,22,1,Permissions tab - Bucket policy;1289,86,43,25,2,Click Edit
+mcp-claude-in-chrome-blob-1797200120012-wg83z6.jpg|21-s3-paste-public-read-policy.jpg|88,106,1028,20,1,Paste policy: anyone may READ (s3:GetObject);56,680,160,18,2,Errors: 0;1319,751,94,25,3,Save changes
+mcp-claude-in-chrome-blob-1797200136450-jv8ie0.jpg|22-s3-policy-saved.jpg|28,86,1386,32,1,Policy saved;45,200,80,32,2,Block all public access: Off;50,408,330,200,3,Public read policy is live
+mcp-claude-in-chrome-blob-1797200148265-6t9hyn.jpg|23-s3-properties-static-hosting-edit.jpg|45,586,170,22,1,Properties - Static website hosting (Disabled);1352,584,43,25,2,Click Edit
+mcp-claude-in-chrome-blob-1797200167353-uowqnk.jpg|24-s3-enable-hosting-index.jpg|42,229,80,20,1,Enable;42,284,160,20,2,Host a static website;45,471,895,25,3,Index document: index.html
+mcp-claude-in-chrome-blob-1797200173619-5sm40o.jpg|25-s3-save-hosting.jpg|1319,751,94,25,1,Save changes
+mcp-claude-in-chrome-blob-1797200185743-alfw5o.jpg|26-s3-website-endpoint.jpg|28,86,1386,32,1,Hosting saved;45,590,140,35,2,Enabled;45,727,415,20,3,This is the website link
+mcp-Claude_Browser-blob-1797200197207-tm78lg.jpg|27-live-site-home-from-s3.jpg|18,150,446,266,1,Events loaded live from the EC2 API;514,100,250,120,2,This page comes from S3
+mcp-Claude_Browser-blob-1797200224178-f4m5qh.jpg|28-live-site-registration-confirmed.jpg|152,370,597,94,1,Registered and saved on EC2 - with a reference number;152,335,230,16,2,Seat count dropped 30 to 29
+mcp-claude-in-chrome-blob-1797200258956-hx56v2.jpg|29-proof-registration-arrives-on-ec2.jpg|0,244,445,14,1,Watch the server log;0,274,648,16,2,The registration arrived on EC2
+mcp-Claude_Browser-blob-1797200272702-0fmxg4.jpg|30-test-backend-connection.jpg|35,452,191,38,1,Click Test Backend Connection;45,540,410,40,2,Live answer from EC2
