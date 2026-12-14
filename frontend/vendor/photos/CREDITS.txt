@@ -1,0 +1,11 @@
+Event photos from Unsplash (https://unsplash.com/license: free to use, no permission needed).
+File number = event id in backend/server.js; new events use their category's photo.
+1 CV & LinkedIn Clinic        https://unsplash.com/photos/photo-1698047681432-006d2449c631
+2 Career Fair 2026            https://unsplash.com/photos/photo-1521791136064-7986c2920216
+3 Winter Football Cup         https://unsplash.com/photos/photo-1551385093-ad3fb362dc43
+4 Cloud Hackathon             https://unsplash.com/photos/photo-1504384308090-c894fdcc538d
+5 Welcome Week Party          https://unsplash.com/photos/photo-1574482211311-45a2169db57c
+6 Founders Talk               https://unsplash.com/photos/photo-1587825140708-dfaf72ae4b04
+7 Python for Business Analytics https://unsplash.com/photos/photo-1551288049-bebda4e38f71
+8 Open Mic Night              https://unsplash.com/photos/photo-1511671782779-c97d3d27a1d4
+Image CDN ids above (images.unsplash.com/<id>); downloaded at 600x340 WebP.
